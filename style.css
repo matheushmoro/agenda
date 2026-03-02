@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base colors inspired by caricatura: dark background with orange/brown accents */
+:root {
+    --bg-color: #2b2b2b;
+    --header-bg: #3e2f2f;
+    --accent: #e57e25;
+    --text-light: #f5f5f5;
+    --text-dark: #222;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--header-bg);
+    padding: 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--accent);
+}
+
+.cart-btn {
+    background: var(--accent);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+}
+
+.cart-btn:hover {
+    filter: brightness(0.9);
+}
+
+.logo {
+    max-height: 80px;
+    border-radius: 10px;
+}
+
+main {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: var(--text-light);
+}
+
+.calendar-container {
+    display: inline-block;
+    background: #444;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 300px;
+    width: 60%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* new calendar grid styles */
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.day {
+    background: #555;
+    padding: 15px 0;
+    border-radius: 4px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.day.selected {
+    background: var(--accent);
+    color: var(--text-dark);
+}
+
+/* hide native input, kept for form compatibility if needed */
+input[type="date"] {
+    display: none;
+}
+
+/* Accessibility helper for screen reader-only labels */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}

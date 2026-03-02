@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Agenda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="img/caricatura.png" alt="Logo caricatura" class="logo">
+        </div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">Início</a>
+            <a href="produto.html" class="nav-link">Produto</a>
+            <a href="contato.html" class="nav-link">Contato</a>
+            <a href="carrinho.html" class="cart-btn">🛒</a>
+        </nav>
+    </header>
+    <main>
+        <h1>minha agenda</h1>
+        <h2>agende minha consultoria para seu projeto!</h2>
+        <div class="calendar-container">
+            <label for="appointment" class="sr-only">Escolha a data</label>
+            <input type="date" id="appointment" name="appointment">
+            <div id="calendar"></div>
+            <p id="selectedDate" style="margin-top:15px;color:var(--accent);"></p>
+            <button id="bookBtn" style="margin-top:10px;padding:8px 16px;border:none;border-radius:4px;background:var(--accent);color:var(--text-dark);cursor:pointer;display:none;">Adicionar ao carrinho</button>
+        </div>
+    </main>
+    <script>
+        const dateInput = document.getElementById('appointment');
+        const selectedDate = document.getElementById('selectedDate');
+        const bookBtn = document.getElementById('bookBtn');
+        const calendarEl = document.getElementById('calendar');
+
+        function getCart() {
+            const stored = localStorage.getItem('cartDates');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('cartDates', JSON.stringify(cart));
+        }
+
+        function buildCalendar(year, month) {
+            calendarEl.innerHTML = '';
+            const first = new Date(year, month, 1);
+            const last = new Date(year, month + 1, 0);
+            const startDay = first.getDay(); // 0 = Sunday
+
+            // fill blanks before first day
+            for (let i = 0; i < startDay; i++) {
+                const blank = document.createElement('div');
+                calendarEl.appendChild(blank);
+            }
+
+            for (let d = 1; d <= last.getDate(); d++) {
+                const day = document.createElement('div');
+                day.textContent = d;
+                day.classList.add('day');
+                day.addEventListener('click', () => selectDay(year, month, d, day));
+                calendarEl.appendChild(day);
+            }
+        }
+
+        function selectDay(y, m, d, element) {
+            // deselect others
+            document.querySelectorAll('.day.selected').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            const mm = (m + 1).toString().padStart(2, '0');
+            const dd = d.toString().padStart(2, '0');
+            const val = `${y}-${mm}-${dd}`;
+            dateInput.value = val;
+            selectedDate.textContent = `Data selecionada: ${val}`;
+            bookBtn.style.display = 'inline-block';
+        }
+
+        // initialize to current month
+        const now = new Date();
+        buildCalendar(now.getFullYear(), now.getMonth());
+
+        bookBtn.addEventListener('click', () => {
+            const val = dateInput.value;
+            if (val) {
+                const cart = getCart();
+                if (!cart.includes(val)) {
+                    cart.push(val);
+                    saveCart(cart);
+                    alert(`Dia ${val} adicionado ao carrinho.`);
+                } else {
+                    alert('Esse dia já está no carrinho.');
+                }
+            }
+        });
+
+        dateInput.addEventListener('change', () => {
+            if (!dateInput.value) {
+                selectedDate.textContent = '';
+                bookBtn.style.display = 'none';
+                document.querySelectorAll('.day.selected').forEach(el => el.classList.remove('selected'));
+            }
+        });
+    </script>
+</body>
+</html>

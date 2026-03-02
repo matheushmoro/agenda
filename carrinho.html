@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="img/caricatura.png" alt="Logo caricatura" class="logo">
+        </div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">Início</a>
+            <a href="produto.html" class="nav-link">Produto</a>
+            <a href="contato.html" class="nav-link">Contato</a>
+            <a href="carrinho.html" class="cart-btn">🛒</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Seu Carrinho</h1>
+        <p>Os dias selecionados estão listados abaixo. Você pode removê-los se desejar.</p>
+        <ul id="cartList"></ul>
+    </main>
+    <script>
+        function getCart() {
+            const stored = localStorage.getItem('cartDates');
+            return stored ? JSON.parse(stored) : [];
+        }
+        function saveCart(cart) {
+            localStorage.setItem('cartDates', JSON.stringify(cart));
+        }
+        function renderCart() {
+            const list = document.getElementById('cartList');
+            list.innerHTML = '';
+            const cart = getCart();
+            if (cart.length === 0) {
+                list.innerHTML = '<li>Seu carrinho está vazio.</li>';
+                return;
+            }
+            cart.forEach(date => {
+                const li = document.createElement('li');
+                li.textContent = date;
+                const btn = document.createElement('button');
+                btn.textContent = 'Remover';
+                btn.style.marginLeft = '10px';
+                btn.addEventListener('click', () => {
+                    const idx = cart.indexOf(date);
+                    if (idx !== -1) {
+                        cart.splice(idx, 1);
+                        saveCart(cart);
+                        renderCart();
+                    }
+                });
+                li.appendChild(btn);
+                list.appendChild(li);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+</html>
